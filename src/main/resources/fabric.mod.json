@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "panoramas-switcher",
+	"version": "${version}",
+	"name": "Panoramas Switcher",
+	"description": "Switch the main menu between Minecraft's classic dirt background and official panoramas from Beta 1.8 to 26.4.1",
+	"authors": [
+		"mmh1146"
+	],
+	"contributors": [
+		"SakuraiFubuki"
+	],
+	"contact": {
+		"homepage": "https://github.com/SakuraiFubuki/Minecraft-PanoramasSwitcher-Fabric-26.2",
+		"sources": "https://github.com/SakuraiFubuki/Minecraft-PanoramasSwitcher-Fabric-26.2",
+		"issues": "https://github.com/SakuraiFubuki/Minecraft-PanoramasSwitcher-Fabric-26.2/issues"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/panoramas-switcher/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.mmh1146.panoramaswitcher.PanoramasSwitcher"
+		]
+	},
+	"mixins": [
+		{
+			"config": "panoramas-switcher.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
