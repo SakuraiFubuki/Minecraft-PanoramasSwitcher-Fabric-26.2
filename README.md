@@ -31,7 +31,7 @@
 
 1. 为 Minecraft 26.2 安装 Fabric Loader。
 2. 将 Fabric API 放入 `.minecraft/mods/`。
-3. 将构建产物 `panoramas-switcher-1.0.2.jar` 放入 `.minecraft/mods/`。
+3. 将构建产物 `panoramas-switcher-1.0.3.jar` 放入 `.minecraft/mods/`。
 4. 启动游戏，在主菜单右下角点击背景切换按钮。
 
 ## 使用说明
@@ -85,7 +85,7 @@
 gradlew.bat build
 ```
 
-构建产物位于 `build/libs/panoramas-switcher-1.0.2.jar`。本地测试客户端可运行：
+构建产物位于 `build/libs/panoramas-switcher-1.0.3.jar`。本地测试客户端可运行：
 
 ```bash
 ./gradlew runClient

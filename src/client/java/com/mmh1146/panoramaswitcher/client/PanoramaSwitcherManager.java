@@ -69,6 +69,7 @@ public class PanoramaSwitcherManager {
 		Map.entry("26.3", "panoramas-switcher.update.26_3"),
 		Map.entry("26.4", "panoramas-switcher.update.26_4")
 	);
+	private static final Map<String, String> RESOURCE_ALIASES = Map.of("26.4.1", "26.4");
 	private static final List<String> BETA_GROUP_IDS = List.of("1.11", "1.9", "1.5.1", "1.0", "b1.8");
 	private static final Set<String> BETA_GROUP_SET = Set.copyOf(BETA_GROUP_IDS);
 	private static final List<String> V26_4_GROUP_IDS = List.of("26.4.1", "26.4");
@@ -132,7 +133,7 @@ public class PanoramaSwitcherManager {
 	}
 
 	public static List<String> discoverPanoramas() {
-		return Minecraft.getInstance()
+		List<String> discovered = new ArrayList<>(Minecraft.getInstance()
 			.getResourceManager()
 			.listResources("background", id -> id.getPath().endsWith("/panorama_0.png") || id.getPath().endsWith("/dirt.png"))
 			.keySet()
@@ -145,7 +146,14 @@ public class PanoramaSwitcherManager {
 			.filter(name -> !name.isBlank())
 			.distinct()
 			.sorted(PANORAMA_COMPARATOR)
-			.toList();
+			.toList());
+		for (Map.Entry<String, String> alias : RESOURCE_ALIASES.entrySet()) {
+			if (discovered.contains(alias.getValue()) && !discovered.contains(alias.getKey())) {
+				discovered.add(alias.getKey());
+			}
+		}
+		discovered.sort(PANORAMA_COMPARATOR);
+		return discovered;
 	}
 
 	public static List<Entry> selectionEntries() {
@@ -243,7 +251,11 @@ public class PanoramaSwitcherManager {
 		if (isLegacyDirt(panorama)) {
 			return dirtTexture(panorama);
 		}
-		return PanoramasSwitcher.id("background/" + panorama + "/panorama_0.png");
+		return PanoramasSwitcher.id("background/" + assetId(panorama) + "/panorama_0.png");
+	}
+
+	private static String assetId(String panorama) {
+		return RESOURCE_ALIASES.getOrDefault(panorama, panorama);
 	}
 
 	public static void onTitleScreenInit() {
@@ -271,8 +283,9 @@ public class PanoramaSwitcherManager {
 			legacyDirtActive = true;
 		} else {
 			legacyDirtActive = false;
-			textureManager.registerAndLoad(VANILLA_PANORAMA, new CubeMapTexture(PanoramasSwitcher.id("background/" + panorama + "/panorama")));
-			Identifier overlay = PanoramasSwitcher.id("background/" + panorama + "/panorama_overlay.png");
+			String asset = assetId(panorama);
+			textureManager.registerAndLoad(VANILLA_PANORAMA, new CubeMapTexture(PanoramasSwitcher.id("background/" + asset + "/panorama")));
+			Identifier overlay = PanoramasSwitcher.id("background/" + asset + "/panorama_overlay.png");
 			// 部分版本（如 1.12）没有叠加层文件，回退到原版叠加层
 			boolean hasOverlay = Minecraft.getInstance().getResourceManager().getResource(overlay).isPresent();
 			textureManager.registerAndLoad(VANILLA_OVERLAY, new SimpleTexture(hasOverlay ? overlay : VANILLA_OVERLAY));

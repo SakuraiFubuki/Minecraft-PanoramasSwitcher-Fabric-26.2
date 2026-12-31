@@ -51,6 +51,10 @@ java {
 	}
 }
 
+tasks.named('sourcesJar') {
+	exclude 'assets/**'
+}
+
 jar {
 	def projectName = project.name
 	inputs.property "projectName", projectName
